@@ -9,11 +9,13 @@ import {
 import { useTimerActions, useTimerState } from "../context/TimerContext";
 
 const presets = [
-	{ label: "5 min", value: "00:05:00" },
-	{ label: "10 min", value: "00:10:00" },
-	{ label: "30 min", value: "00:30:00" },
-	{ label: "1 hora", value: "01:00:00" },
+	{ label: "3 horas", value: "03:00:00" },
 	{ label: "2 horas", value: "02:00:00" },
+	{ label: "1 hora", value: "01:00:00" },
+	{ label: "45 minutos", value: "00:45:00" },
+	{ label: "30 minutos", value: "00:30:00" },
+	{ label: "10 minutos", value: "00:10:00" },
+	{ label: "5 minutos", value: "00:05:00" },
 ];
 
 function TimerSelector() {

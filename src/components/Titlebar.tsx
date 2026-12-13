@@ -23,14 +23,14 @@ function Titlebar() {
 	return (
 		<header
 			role="toolbar"
-			className="flex items-center justify-between w-full z-20 bg-zinc-950/10"
+			className="flex items-center justify-between w-full z-20 bg-zinc-950/60"
 			data-tauri-drag-region
 			onMouseDown={handleDragStart}
 		>
 			<img
 				src="/icon.png"
 				alt="SetDown Logo"
-				className="h-8 w-8 rounded-xl ml-2"
+				className="h-7 w-7 rounded-full ml-2 mt-1"
 				data-tauri-drag-region
 			/>
 			<h1
