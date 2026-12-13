@@ -23,7 +23,7 @@ function Titlebar() {
 	return (
 		<header
 			role="toolbar"
-			className="flex items-center justify-between w-full z-20 bg-zinc-950/10"
+			className="flex items-center justify-between w-full z-20 bg-zinc-950/60"
 			data-tauri-drag-region
 			onMouseDown={handleDragStart}
 		>
