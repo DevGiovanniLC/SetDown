@@ -30,7 +30,7 @@ const Timer = () => {
 		>
 			<Label />
 			<DateInput
-				className={`rounded-2xl px-3 py-2 font-[aria] text-5xl font-semibold tracking-tight transition-all duration-400  ${isRunning ? "text-emerald-100" : isPaused ? "text-yellow-100" : canPlay ? "text-zinc-50" : "text-zinc-200"}`}
+				className={`rounded-2xl px-3 py-2 font-[monospace] text-5xl font-semibold tracking-tight transition-all duration-400  ${isRunning ? "text-emerald-100" : isPaused ? "text-yellow-100" : canPlay ? "text-zinc-50" : "text-zinc-200"}`}
 				style={{ textShadow: "0 0 28px rgba(255, 255, 255, 0.06)" }}
 			>
 				{(segment) => (
@@ -38,7 +38,7 @@ const Timer = () => {
 						<DateSegment
 							segment={segment}
 							className={({ isFocused }) =>
-								`rounded-md px-1.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/70 ${isFocused ? "bg-purple-500/20 text-blue-100" : ""} `
+								`rounded-md px-1 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300/70 ${isFocused ? "bg-purple-500/20 text-blue-100" : ""} `
 							}
 						/>
 					</span>
