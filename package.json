@@ -13,23 +13,23 @@
 		"format": "npx biome format --fix"
 	},
 	"dependencies": {
-		"@internationalized/date": "^3.12.2",
-		"@tailwindcss/vite": "^4.3.1",
-		"@tauri-apps/api": "^2.11.0",
-		"@tauri-apps/plugin-opener": "^2.5.4",
-		"lucide-react": "^1.18.0",
-		"react": "^19.2.7",
-		"react-aria-components": "^1.18.0",
-		"react-dom": "^19.2.7",
-		"tailwindcss": "^4.3.1"
+		"@internationalized/date": "^3.12.4",
+		"@tailwindcss/vite": "^4.3.5",
+		"@tauri-apps/api": "^2.13.0",
+		"@tauri-apps/plugin-opener": "^2.7.3",
+		"lucide-react": "^1.91.0",
+		"react": "^19.3.1",
+		"react-aria-components": "^1.23.0",
+		"react-dom": "^19.3.1",
+		"tailwindcss": "^4.3.5"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.5.0",
-		"@tauri-apps/cli": "^2.11.2",
-		"@types/react": "^19.2.17",
-		"@types/react-dom": "^19.2.3",
-		"@vitejs/plugin-react": "^6.0.2",
+		"@tauri-apps/cli": "^2.13.0",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.1",
 		"typescript": "~6.0.3",
-		"vite": "^8.0.16"
+		"vite": "^8.4.2"
 	}
 }
