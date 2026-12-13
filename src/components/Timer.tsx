@@ -1,4 +1,5 @@
 import { parseTime, type Time } from "@internationalized/date";
+import type { KeyboardEvent } from "react";
 import {
 	DateInput,
 	DateSegment,
@@ -18,6 +19,16 @@ const Timer = () => {
 		onChange(normalizedValue);
 	};
 
+	const handleSegmentKeyDown =
+		(segmentType: string) => (e: KeyboardEvent<HTMLSpanElement>) => {
+			if (isRunning) return;
+			if (e.key !== "Backspace" && e.key !== "Delete") return;
+			if (!isTimeSegment(segmentType)) return;
+			e.preventDefault();
+			e.stopPropagation();
+			onChange(parsedValue.set({ [segmentType]: 0 }).toString());
+		};
+
 	return (
 		<TimeField
 			aria-label="input-time"
@@ -34,7 +45,10 @@ const Timer = () => {
 				style={{ textShadow: "0 0 28px rgba(255, 255, 255, 0.06)" }}
 			>
 				{(segment) => (
-					<span key={segment.type}>
+					<span
+						key={segment.type}
+						onKeyDownCapture={handleSegmentKeyDown(segment.type)}
+					>
 						<DateSegment
 							segment={segment}
 							className={({ isFocused }) =>
@@ -47,6 +61,10 @@ const Timer = () => {
 		</TimeField>
 	);
 };
+
+function isTimeSegment(type: string): type is "hour" | "minute" | "second" {
+	return type === "hour" || type === "minute" || type === "second";
+}
 
 function fillEmptySegments(time: Time): Time {
 	const hour = time.hour == null ? "00" : String(time.hour).padStart(2, "0");
