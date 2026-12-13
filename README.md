@@ -1,4 +1,3 @@
-
 # SetDown
 
 ## Descripción
@@ -8,43 +7,52 @@ SetDown es una aplicación de escritorio multiplataforma para la gestión de tem
 
 ## Funcionalidades principales
 - **Gestión de temporizadores:** Crea, inicia, pausa y detiene temporizadores personalizados.
+- **Presets rápidos:** Selecciona duraciones predefinidas (3 h, 2 h, 1 h, 45 min, 30 min, 10 min y 5 min).
+- **Edición por segmentos:** Edita horas, minutos y segundos por separado; al borrar un segmento con `Backspace` o `Supr` se reinicia a `00`.
 - **Acciones al finalizar:** Elige entre apagar, hibernar, bloquear pantalla o recibir notificación al terminar el temporizador.
 - **Integración nativa:** Acceso a funciones del sistema operativo (poweroff, hibernate, lockscreen) gracias a Tauri y Rust.
-- **Interfaz moderna:** UI intuitiva y adaptable, desarrollada en React.
+- **Interfaz moderna:** UI oscura con titlebar personalizado y fuente monoespaciada en el temporizador, construida con React, React Aria Components y Tailwind CSS.
 - **Persistencia de preferencias:** Guarda la última acción seleccionada y la restaura al abrir la aplicación.
 - **Control desde la bandeja:** Acciones rápidas desde el icono de la bandeja del sistema.
 
 ## Instalación
 ### Requisitos
-- Node.js >=16
-- Rust (toolchain estable)
-- Cargo
-- npm o yarn
+- Node.js 20.19+ o 22.12+ (requerido por Vite 8)
+- [pnpm](https://pnpm.io/)
+- Rust (toolchain estable) y Cargo
+- [Prerrequisitos de Tauri](https://tauri.app/start/prerequisites/) para tu sistema operativo
 
 ### Pasos
 1. Clona el repositorio:
 	```bash
-	git clone <URL-del-repositorio>
+	git clone https://github.com/DevGiovanniLC/SetDown.git
 	cd SetDown
 	```
-2. Instala dependencias frontend:
+2. Instala las dependencias:
 	```bash
-	npm install
+	pnpm install
 	```
-3. Instala dependencias backend:
+3. Arranca la aplicación en modo desarrollo (compila también el backend Rust):
 	```bash
-	cd src-tauri
-	cargo build
+	pnpm tauri dev
 	```
-4. Vuelve al directorio raíz para ejecutar comandos de desarrollo.
 
-## Uso
-- **Desarrollo frontend:** `npm run dev` (Vite en puerto 1420)
-- **Build frontend:** `npm run build`
-- **Preview frontend:** `npm run preview`
-- **Aplicación de escritorio:** `npm run tauri`
+## Scripts
+| Comando | Descripción |
+| --- | --- |
+| `pnpm tauri dev` | Ejecuta la aplicación de escritorio en modo desarrollo |
+| `pnpm tauri build` | Genera el instalador de la aplicación |
+| `pnpm build:windows` | Genera el build para Windows (`x86_64-pc-windows-msvc`) |
+| `pnpm dev` | Arranca solo el frontend con Vite (puerto 1420) |
+| `pnpm build` | Comprueba tipos y compila el frontend |
+| `pnpm preview` | Previsualiza el build del frontend |
+| `pnpm lint` | Analiza y corrige el código con Biome |
+| `pnpm format` | Formatea el código con Biome |
 
-> No hay scripts de test/lint por defecto. Se recomienda añadirlos.
+## Stack
+- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS 4, React Aria Components, Lucide.
+- **Backend:** Rust + Tauri 2.
+- **Calidad de código:** Biome 2.5 (linter y formatter).
 
 ## Estructura del proyecto
 ```
@@ -53,33 +61,36 @@ SetDown/
 ├── src/
 │   ├── main.tsx
 │   ├── App.tsx
-│   ├── components/
-│   ├── context/
-│   └── utils/
+│   ├── App.css
+│   ├── components/   # Timer, TimerSelector, TimerController, ActionGroup, Titlebar
+│   └── context/      # TimerContext, FinishActionContext
 ├── src-tauri/
 │   ├── Cargo.toml
 │   ├── tauri.conf.json
-│   ├── src/
-│   └── config/
+│   └── src/
+│       ├── config/   # Configuración (icono de bandeja)
+│       ├── handlers/ # Comandos Tauri expuestos al frontend
+│       └── services/ # Lógica de temporizador, acciones y notificaciones
+├── biome.json
 ├── package.json
 ├── vite.config.ts
 └── README.md
 ```
 
 ## Arquitectura
-- **Frontend:** React + TypeScript (Vite), comunicación con backend vía `@tauri-apps/api` y `invoke`.
-- **Backend:** Rust, módulos para lógica y servicios, expuestos mediante comandos Tauri.
+- **Frontend:** React + TypeScript (Vite). El estado del temporizador y la acción final se gestionan mediante contextos de React. La comunicación con el backend se hace vía `@tauri-apps/api` e `invoke`.
+- **Backend:** Rust, organizado en `handlers` (comandos Tauri) y `services` (lógica de temporizador, acciones del sistema y notificaciones).
 
 ## Contribución
-1. Forkea el repo y crea una rama.
-2. Sigue las convenciones de código.
-3. Documenta tus cambios y añade tests si es posible.
-4. Envía un Pull Request.
+1. Forkea el repo y crea una rama desde `develop`.
+2. Sigue las convenciones de código (ejecuta `pnpm lint` y `pnpm format` antes de hacer commit).
+3. Usa [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `style:`, `refactor:`, `chore:`...).
+4. Envía un Pull Request hacia `develop`.
 
 ## Licencia
 MIT
 
 ## Onboarding y contacto
-- Revisa la estructura y comandos principales.
+- Revisa la estructura y los scripts principales.
 - Familiarízate con la integración Tauri y el patrón `invoke`.
 - Para dudas, abre un issue o contacta al mantenedor.
