@@ -30,7 +30,7 @@ function Titlebar() {
 			<img
 				src="/icon.png"
 				alt="SetDown Logo"
-				className="h-8 w-8 rounded-xl ml-2"
+				className="h-7 w-7 rounded-full ml-2 mt-1"
 				data-tauri-drag-region
 			/>
 			<h1
